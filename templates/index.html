@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Root Cause Analyzer</title>
+</head>
+
+<body>
+
+<h2>Incident Analyzer</h2>
+
+<textarea id="incident" placeholder="Enter incident"></textarea>
+<br><br>
+
+<textarea id="logs" placeholder="Paste logs"></textarea>
+<br><br>
+
+<button onclick="analyze()">Analyze</button>
+
+<pre id="result"></pre>
+
+<script>
+
+async function analyze(){
+
+let incident=document.getElementById("incident").value
+let logs=document.getElementById("logs").value
+
+let response=await fetch("http://127.0.0.1:8000/analyze",{
+
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({incident,logs})
+
+})
+
+let data=await response.json()
+
+document.getElementById("result").innerText=data.analysis
+
+}
+
+</script>
+
+</body>
+</html>
